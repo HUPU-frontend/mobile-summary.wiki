@@ -18,7 +18,7 @@
 
 
 ## 1 使用HTML5标准格式
-<pre>
+```
 <!DOCTYPE html>
 <html>
 <head>
@@ -28,4 +28,4 @@
 <body>
 </body>
 </html>
-</pre>
+```
