@@ -344,3 +344,195 @@ h1 {
     line-height: 1.5;
 }
 ```
+
+## 6 变换与动画
+
+
+
+#### [强制] 使用 `transition` 时应指定 `transition-property`。
+
+示例：
+
+```css
+/* good */
+.box {
+    transition: color 1s, border-color 1s;
+}
+
+/* bad */
+.box {
+    transition: all 1s;
+}
+```
+
+#### [建议] 尽可能在浏览器能高效实现的属性上添加过渡和动画。
+
+解释：
+
+见[本文](http://www.html5rocks.com/en/tutorials/speed/high-performance-animations/)，在可能的情况下应选择这样四种变换：
+
+* `transform: translate(npx, npx);`
+* `transform: scale(n);`
+* `transform: rotate(ndeg);`
+* `opacity: 0..1;`
+
+典型的，可以使用 translate 来代替 left 作为动画属性。
+
+示例：
+
+```css
+/* good */
+.box {
+    transition: transform 1s;
+}
+.box:hover {
+    transform: translate(20px); /* move right for 20px */
+}
+
+/* bad */
+.box {
+    left: 0;
+    transition: left 1s;
+}
+.box:hover {
+    left: 20px; /* move right for 20px */
+}
+```
+
+
+
+
+## 7 响应式
+
+
+
+#### [强制] `Media Query` 不得单独编排，必须与相关的规则一起定义。
+
+示例：
+
+```css
+/* Good */
+/* header styles */
+@media (...) {
+    /* header styles */
+}
+
+/* main styles */
+@media (...) {
+    /* main styles */
+}
+
+/* footer styles */
+@media (...) {
+    /* footer styles */
+}
+
+
+/* Bad */
+/* header styles */
+/* main styles */
+/* footer styles */
+
+@media (...) {
+    /* header styles */
+    /* main styles */
+    /* footer styles */
+}
+```
+
+#### [强制] `Media Query` 如果有多个逗号分隔的条件时，应将每个条件放在单独一行中。
+
+示例：
+
+```css
+@media
+(-webkit-min-device-pixel-ratio: 2), /* Webkit-based browsers */
+(min--moz-device-pixel-ratio: 2),    /* Older Firefox browsers (prior to Firefox 16) */
+(min-resolution: 2dppx),             /* The standard way */
+(min-resolution: 192dpi) {           /* dppx fallback */
+    /* Retina-specific stuff here */
+}
+```
+
+#### [建议] 尽可能给出在高分辨率设备 (Retina) 下效果更佳的样式。
+
+
+
+## 8 兼容性
+
+
+### 8.1 属性前缀
+
+
+#### [强制] 带私有前缀的属性由长到短排列，按冒号位置对齐。
+
+解释：
+
+标准属性放在最后，按冒号对齐方便阅读，也便于在编辑器内进行多行编辑。
+
+
+示例：
+
+```css
+.box {
+    -webkit-box-sizing: border-box;
+       -moz-box-sizing: border-box;
+            box-sizing: border-box;
+}
+```
+
+
+### 8.2 Hack
+
+
+#### [建议] 需要添加 `hack` 时应尽可能考虑是否可以采用其他方式解决。
+
+解释：
+
+如果能通过合理的 HTML 结构或使用其他的 CSS 定义达到理想的样式，则不应该使用 hack 手段解决问题。通常 hack 会导致维护成本的增加。
+
+#### [建议] 尽量使用 `选择器 hack` 处理兼容性，而非 `属性 hack`。
+
+解释：
+
+尽量使用符合 CSS 语法的 selector hack，可以避免一些第三方库无法识别 hack 语法的问题。
+
+
+示例：
+
+```css
+/* IE 7 */
+*:first-child + html #header {
+    margin-top: 3px;
+    padding: 5px;
+}
+
+/* IE 6 */
+* html #header {
+    margin-top: 5px;
+    padding: 4px;
+}
+```
+
+
+#### [建议] 尽量使用简单的 `属性 hack`。
+
+示例：
+
+```css
+.box {
+    _display: inline; /* fix double margin */
+    float: left;
+    margin-left: 20px;
+}
+
+.container {
+    overflow: hidden;
+    *zoom: 1; /* triggering hasLayout */
+}
+```
+
+### 8.3 Expression
+
+
+#### [强制] 禁止使用 `Expression`。
