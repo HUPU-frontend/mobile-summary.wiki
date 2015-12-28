@@ -51,3 +51,24 @@
 <div class="fn-claer"></div>
 ```
 * 尽量使用语义明确的单词命名，避免 `left` `bottom` 等方位性的词语
+
+
+## 4 HTML 模块化：我们应该这样写（他们的视觉是一体的，代码也应该是一体的）
+```html
+<!-- 推荐写法 -->
+<div id="module-1" class="module">
+    <h3>TITLE</h3>
+    <p class="module-item">some text</p>
+</div>
+ 
+<div id="module-2" class="module">
+    <h3>TITLE</h3>
+    <p class="module-item">some text</p>
+</div>
+ 
+<!-- 不推荐 -->
+<h3>TITLE</h3>
+<div class="module">
+    <p class="module-item">some text</p>
+</div>
+```
