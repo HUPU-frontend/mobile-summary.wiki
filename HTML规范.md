@@ -47,6 +47,7 @@
 <div id="J_mainBox"></div>
 ```
 * 小功能前缀使用 `fn-` 
+```html
 <div class="fn-claer"></div>
-
+```
 * 尽量使用语义明确的单词命名，避免 `left` `bottom` 等方位性的词语
