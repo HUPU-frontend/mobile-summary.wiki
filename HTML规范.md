@@ -34,4 +34,13 @@
 * Class & ID 必须单词全字母小写，单词间以 `-` 分隔
 ```html
 <div class="top-login"></div>
+
+<div id="box-list-item"></div>
+```
+
+* JS操作的Class & ID 全名必须以 `J_` 前缀开头,除JS接口以外其它命名一律不得使用
+```html
+<div class="J_topItem"></div>
+
+<div id="J_mainBox"></div>
 ```
