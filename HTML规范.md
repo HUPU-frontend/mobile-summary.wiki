@@ -17,7 +17,7 @@
 过长的代码不容易阅读与维护。但是考虑到 HTML 的特殊性，不做硬性要求。
 
 
-## 1 使用HTML5标准格式
+## 2 使用HTML5标准格式
 ```html
 <!DOCTYPE html>
 <html>
@@ -28,4 +28,10 @@
 <body>
 </body>
 </html>
+```
+
+## 3 命名
+* Class & ID 必须单词全字母小写，单词间以 `-` 分隔
+```html
+<div class="top-login"></div>
 ```
