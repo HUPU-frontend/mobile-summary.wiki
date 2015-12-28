@@ -18,7 +18,7 @@
 
 
 ## 1 使用HTML5标准格式
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
