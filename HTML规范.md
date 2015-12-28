@@ -33,14 +33,20 @@
 ## 3 命名
 * Class & ID 必须单词全字母小写，单词间以 `-` 分隔
 ```html
+// Class
 <div class="top-login"></div>
-
+// ID
 <div id="box-list-item"></div>
 ```
 
-* JS操作的Class & ID 全名必须以 `J_` 前缀开头,除JS接口以外其它命名一律不得使用
+* JS操作的Class & ID 全名必须前缀以 `J_` 开头,除JS接口以外其它命名一律不得使用
 ```html
+// Class
 <div class="J_topItem"></div>
-
+// ID
 <div id="J_mainBox"></div>
 ```
+* 小功能前缀使用 `fn-` 
+<div class="fn-claer"></div>
+
+* 尽量使用语义明确的单词命名，避免 `left` `bottom` 等方位性的词语
